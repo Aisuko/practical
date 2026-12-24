@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Build the coverage of a commit, and of the main commit it started from (the
+# baseline), then upload both to Codecov. Needs CODECOV_TOKEN, from the
+# environment or .env.
+set -euo pipefail
+
+# Git exports these to hooks; they would point the worktree commands elsewhere.
+unset $(git rev-parse --local-env-vars)
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+head=$(git rev-parse --verify "${1:-HEAD}^{commit}")
+branch=${2:-$(git rev-parse --abbrev-ref HEAD)}
+base=$(git merge-base origin/main "$head")
+codecov=${CODECOV:-codecov}
+
+# Only this one value is read from .env.
+token=${CODECOV_TOKEN:-}
+if [ -z "$token" ] && [ -f .env ]; then
+    token=$(sed -nE "s/^(export )?CODECOV_TOKEN=[\"']?([^\"' ]*).*/\2/p" .env | tail -n 1)
+fi
+[ -n "$token" ] || { echo "coverage-upload: set CODECOV_TOKEN in .env" >&2; exit 1; }
+command -v "$codecov" >/dev/null || { echo "coverage-upload: run: make setup" >&2; exit 1; }
+
+work=$root/target/coverage-upload
+src=$work/src
+cleanup() { git -C "$root" worktree remove --force "$src" 2>/dev/null || true; }
+trap cleanup EXIT
+cleanup
+
+upload() { # commit, branch
+    git -C "$root" worktree add --quiet --detach "$src" "$1"
+    (
+        cd "$src"
+        CARGO_TARGET_DIR="$work/target" cargo llvm-cov --all-features --locked \
+            --remap-path-prefix --lcov --output-path "$work/lcov.info"
+        CODECOV_TOKEN="$token" "$codecov" upload-process --fail-on-error \
+            --git-service github --slug Aisuko/practical \
+            --commit-sha "$1" --branch "$2" --disable-search --file "$work/lcov.info"
+    )
+    cleanup
+}
+
+upload "$base" main
+if [ "$head" != "$base" ]; then
+    upload "$head" "$branch"
+fi
