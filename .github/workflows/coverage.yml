@@ -28,7 +28,7 @@ jobs:
       - uses: taiki-e/install-action@cargo-llvm-cov
 
       # Baseline: coverage of the main commit this branch started from.
-      # Skipped while that commit has no Rust workspace.
+      # Skipped while that commit has no Rust package.
       - name: Base coverage
         id: base
         env:

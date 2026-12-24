@@ -10,8 +10,8 @@
 
 mod cluster;
 
+use crate::core::{Client, Error, Message, Result, boxed};
 use futures::future::try_join_all;
-use practical_core::{Client, Error, Message, Result, boxed};
 
 /// Sketch-of-Thought paradigms, cycled over the samples.
 const SKETCHES: [&str; 3] = [

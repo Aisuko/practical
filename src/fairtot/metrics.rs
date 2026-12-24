@@ -1,6 +1,6 @@
-use practical_core::{Error, Result};
+use crate::core::{Error, Result};
 
-use crate::Record;
+use super::Record;
 
 /// Sentence-level (SFV) and entity-level (EFD) fairness. Lower is fairer.
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -3,7 +3,7 @@ use std::time::Duration;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 
-use crate::{Error, Result};
+use super::{Error, Result};
 
 /// One chat message.
 #[derive(Debug, Clone, Serialize)]

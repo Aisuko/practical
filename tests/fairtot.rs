@@ -1,5 +1,7 @@
-use practical_core::{Client, Error};
-use practical_fairtot::{FairTot, Record, entity_bias, fairness, needs_mitigation};
+#![cfg(feature = "fairtot")]
+
+use practical::core::{Client, Error};
+use practical::fairtot::{FairTot, Record, entity_bias, fairness, needs_mitigation};
 use serde_json::json;
 use wiremock::matchers::{body_string_contains, method};
 use wiremock::{Mock, MockServer, ResponseTemplate};

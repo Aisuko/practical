@@ -1,4 +1,4 @@
-//! Shared pieces of the `practical` crates: an OpenAI-compatible client,
+//! Shared pieces of every method: an OpenAI-compatible client,
 //! `\boxed{}` parsing and calibration metrics.
 
 mod client;
@@ -8,7 +8,7 @@ mod parse;
 pub use client::{Client, Message};
 pub use parse::boxed;
 
-/// Errors returned by every `practical` crate.
+/// Errors returned by every method.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// The request could not be sent or the response could not be read.

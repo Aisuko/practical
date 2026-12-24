@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use practical_core::{Client, Error, Message, Result, boxed};
+use crate::core::{Client, Error, Message, Result, boxed};
 use serde::Deserialize;
 
 const RAG: &str = "Use the provided contexts to answer the question. \

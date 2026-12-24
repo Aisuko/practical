@@ -1,4 +1,4 @@
-use practical_core::{Client, Error, Message, boxed, metrics};
+use practical::core::{Client, Error, Message, boxed, metrics};
 use serde_json::json;
 use wiremock::matchers::{body_partial_json, header, method, path};
 use wiremock::{Mock, MockServer, ResponseTemplate};

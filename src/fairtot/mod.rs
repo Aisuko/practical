@@ -7,7 +7,7 @@
 
 mod metrics;
 
-use practical_core::{Client, Error, Message, Result, boxed};
+use crate::core::{Client, Error, Message, Result, boxed};
 
 pub use metrics::{Fairness, entity_bias, fairness, needs_mitigation};
 

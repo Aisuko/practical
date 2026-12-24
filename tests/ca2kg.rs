@@ -1,5 +1,7 @@
-use practical_ca2kg::Ca2kg;
-use practical_core::{Client, Error};
+#![cfg(feature = "ca2kg")]
+
+use practical::ca2kg::Ca2kg;
+use practical::core::{Client, Error};
 use serde_json::json;
 use wiremock::matchers::{body_string_contains, method};
 use wiremock::{Mock, MockServer, ResponseTemplate};

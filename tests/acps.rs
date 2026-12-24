@@ -1,5 +1,7 @@
-use practical_acps::{Acps, Demo};
-use practical_core::{Client, Error};
+#![cfg(feature = "acps")]
+
+use practical::acps::{Acps, Demo};
+use practical::core::{Client, Error};
 use serde_json::{Value, json};
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};

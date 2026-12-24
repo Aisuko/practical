@@ -767,54 +767,11 @@ dependencies = [
 name = "practical"
 version = "0.1.0"
 dependencies = [
- "practical-acps",
- "practical-ca2kg",
- "practical-core",
- "practical-fairtot",
-]
-
-[[package]]
-name = "practical-acps"
-version = "0.1.0"
-dependencies = [
  "futures",
- "practical-core",
- "serde_json",
- "tokio",
- "wiremock",
-]
-
-[[package]]
-name = "practical-ca2kg"
-version = "0.1.0"
-dependencies = [
- "futures",
- "practical-core",
- "serde",
- "serde_json",
- "tokio",
- "wiremock",
-]
-
-[[package]]
-name = "practical-core"
-version = "0.1.0"
-dependencies = [
  "reqwest",
  "serde",
  "serde_json",
  "thiserror",
- "tokio",
- "wiremock",
-]
-
-[[package]]
-name = "practical-fairtot"
-version = "0.1.0"
-dependencies = [
- "futures",
- "practical-core",
- "serde_json",
  "tokio",
  "wiremock",
 ]
