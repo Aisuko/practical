@@ -39,3 +39,16 @@ make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands
 ```
+
+## Citation
+
+If you use practical in your research, please cite it. The metadata is also in [CITATION.cff](CITATION.cff).
+
+```bibtex
+@misc{street2026practical,
+  author = {Street, Bowen},
+  title  = {Bowen's publication implementation in Rust},
+  year   = {2026},
+  url    = {https://github.com/Aisuko/practical}
+}
+```
