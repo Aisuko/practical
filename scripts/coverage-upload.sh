@@ -22,7 +22,7 @@ fi
 [ -n "$token" ] || { echo "coverage-upload: set CODECOV_TOKEN in .env" >&2; exit 1; }
 command -v "$codecov" >/dev/null || { echo "coverage-upload: run: make setup" >&2; exit 1; }
 
-src=$root/target/coverage-upload
+src=$root/target/coverage-upload/src
 cleanup() { git -C "$root" worktree remove --force "$src" 2>/dev/null || true; }
 trap cleanup EXIT
 cleanup
