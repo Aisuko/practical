@@ -1,0 +1,21 @@
+[package]
+name = "practical"
+description = "Prompt-based research methods, one feature per paper."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[dependencies]
+practical-core.workspace = true
+practical-acps = { workspace = true, optional = true }
+practical-ca2kg = { workspace = true, optional = true }
+practical-fairtot = { workspace = true, optional = true }
+
+[features]
+default = ["acps", "ca2kg", "fairtot"]
+acps = ["dep:practical-acps"]
+ca2kg = ["dep:practical-ca2kg"]
+fairtot = ["dep:practical-fairtot"]

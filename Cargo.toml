@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "AGPL-3.0-only"
+repository = "https://github.com/Aisuko/practical"
+readme = "README.md"
+
+[workspace.dependencies]
+practical-core = { path = "crates/core", version = "=0.1.0" }
+practical-acps = { path = "crates/acps", version = "=0.1.0" }
+practical-ca2kg = { path = "crates/ca2kg", version = "=0.1.0" }
+practical-fairtot = { path = "crates/fairtot", version = "=0.1.0" }
