@@ -45,7 +45,7 @@ codecov-cli:
 	echo "$(CODECOV_SHA256)  $$tmp" | sha256sum -c --quiet; \
 	install -D -m 755 "$$tmp" "$(CODECOV)"; rm "$$tmp"
 
-coverage-upload: ## Upload coverage of $(SHA) and its base on main to Codecov
+coverage-upload: ## Upload saved coverage of $(SHA) and its base to Codecov
 	CODECOV="$(CODECOV)" scripts/coverage-upload.sh "$(SHA)"
 
 doc: ## Build the docs, failing on warnings

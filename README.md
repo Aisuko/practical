@@ -33,8 +33,8 @@ let prediction = Ca2kg::new(client).answer(question, &contexts).await?;
 
 ```sh
 make setup             # once: coverage tools and git hooks
-make check             # what the pre-commit hook runs
-make coverage-upload   # what the pre-push hook runs; needs CODECOV_TOKEN in .env
+make check             # what the pre-commit hook runs, tests included
+make coverage-upload   # what the pre-push hook runs, no tests; needs CODECOV_TOKEN in .env
 make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands

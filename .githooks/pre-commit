@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Code quality checks, including the coverage minimum. Any failure aborts the commit.
+# Code quality checks, tests and the coverage minimum. Any failure aborts the
+# commit. The coverage report is saved for the pre-push hook to upload.
 # Enable once per clone:   make setup
 set -euo pipefail
 
@@ -12,3 +13,11 @@ fi
 
 # The checks run on the working tree, so unstaged edits are checked too.
 make check
+
+# Save the report under the tree being committed, only if that is what was tested.
+if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+    mkdir -p target/coverage
+    cp lcov.info "target/coverage/$(git write-tree).info"
+else
+    echo "pre-commit: unstaged or untracked files, coverage not saved for upload" >&2
+fi
