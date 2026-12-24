@@ -38,7 +38,7 @@ jobs:
           git checkout -q --detach "$sha"
           [ -f Cargo.toml ] || exit 0
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          cargo llvm-cov --workspace --all-features --locked --lcov --output-path "$RUNNER_TEMP/base.info"
+          make lcov LCOV="$RUNNER_TEMP/base.info"
       - uses: codecov/codecov-action@v7
         if: steps.base.outputs.sha != ''
         with:
@@ -51,7 +51,7 @@ jobs:
       - name: Pull request coverage
         run: |
           git checkout -q --detach "$HEAD_SHA"
-          cargo llvm-cov --workspace --all-features --locked --lcov --output-path "$RUNNER_TEMP/head.info"
+          make lcov LCOV="$RUNNER_TEMP/head.info"
       - uses: codecov/codecov-action@v7
         with:
           use_oidc: true

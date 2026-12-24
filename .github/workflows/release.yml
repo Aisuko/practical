@@ -25,9 +25,8 @@ jobs:
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
-          versions=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[].version' | sort -u)
-          [ "$TAG" = "v$versions" ] || { echo "::error::Tag $TAG != v$versions"; exit 1; }
-
+          version=$(make -s version)
+          [ "$TAG" = "v$version" ] || { echo "::error::Tag $TAG != v$version"; exit 1; }
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
 
@@ -35,11 +34,4 @@ jobs:
       - name: Publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          for crate in practical-core practical-acps practical-ca2kg practical-fairtot practical; do
-            url="https://crates.io/api/v1/crates/$crate/${TAG#v}"
-            code=$(curl -s -o /dev/null -w '%{http_code}' -A 'practical-release (github.com/Aisuko/practical)' "$url")
-            if [ "$code" = 200 ]; then echo "$crate ${TAG#v} already on crates.io, skipped"; continue; fi
-            cargo publish -p "$crate" --locked
-          done
+        run: make publish

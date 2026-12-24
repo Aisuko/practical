@@ -26,3 +26,4 @@ rustc-ice-*.txt
 .env
 output/
 process/
+lcov.info

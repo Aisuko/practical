@@ -25,6 +25,17 @@ let prediction = Ca2kg::new(client).answer(question, &contexts).await?;
 ## Develop
 
 ```sh
-cargo install cargo-llvm-cov --locked && rustup component add llvm-tools-preview
-git config core.hooksPath .githooks
+make setup             # once: coverage tool and git hook
+make check             # everything the pre-commit hook runs
+make test              # tests only, against mock servers
+make fmt               # format the code
+make                   # list all commands
+```
+
+## Release
+
+```sh
+make login             # once: crates.io API token
+make publish-dry-run   # verify the packages
+make publish           # upload to crates.io (cannot be undone)
 ```

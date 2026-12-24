@@ -1,24 +1,14 @@
 #!/usr/bin/env bash
 # Code quality checks. Any failure aborts the commit.
-# Enable once per clone:   git config core.hooksPath .githooks
+# Enable once per clone:   make setup
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
-# The checks run on the working tree, so unstaged edits are checked too.
-step() {
-    echo "pre-commit: $*" >&2
-    "$@" || { echo "pre-commit: FAILED: $*" >&2; exit 1; }
-}
-
 if ! cargo llvm-cov --version >/dev/null 2>&1; then
-    echo "pre-commit: install: cargo install cargo-llvm-cov --locked && rustup component add llvm-tools-preview" >&2
+    echo "pre-commit: run: make setup" >&2
     exit 1
 fi
 
-step cargo fmt --all -- --check
-step cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-step cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings
-# Tests run in parallel against mock servers, with a line-coverage floor.
-step cargo llvm-cov --workspace --all-features --locked --fail-under-lines 85 --summary-only
-step env RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features --locked
+# The checks run on the working tree, so unstaged edits are checked too.
+exec make check
