@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Code quality checks and the coverage report. Any failure aborts the commit.
+# Code quality checks, including the coverage minimum. Any failure aborts the commit.
 # Enable once per clone:   make setup
 set -euo pipefail
 
@@ -11,7 +11,4 @@ if ! cargo llvm-cov --version >/dev/null 2>&1; then
 fi
 
 # The checks run on the working tree, so unstaged edits are checked too.
-make check LCOV=lcov.info
-
-# CI uploads this report to Codecov as it is, so it goes into the commit.
-git add lcov.info
+make check

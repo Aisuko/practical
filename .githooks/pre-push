@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Upload the coverage of every pushed branch to Codecov. A failure aborts the
+# push. Enable once per clone:   make setup
+set -euo pipefail
+
+while read -r _ sha remote_ref _; do
+    # Skip tags and deleted branches.
+    [[ $remote_ref == refs/heads/* && ! $sha =~ ^0+$ ]] || continue
+    "$(git rev-parse --show-toplevel)/scripts/coverage-upload.sh" "$sha" "${remote_ref#refs/heads/}" </dev/null
+done

@@ -24,5 +24,6 @@ rustc-ice-*.txt
 #.idea/
 .claude/
 .env
+lcov.info
 output/
 process/

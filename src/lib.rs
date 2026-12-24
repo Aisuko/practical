@@ -1,4 +1,4 @@
-//! Prompt-based research methods. Each paper is a feature and a module.
+//! Research methods. Each paper is a feature and a module.
 
 pub mod core;
 

@@ -7,7 +7,7 @@
 
 > In the era of AI exploration, accuracy = implementation × efficiency: frameworks should be stable enough to reproduce results, like a Transformer scaling-law configuration.
 
-Prompt-based research methods in Rust: [ACPS](https://github.com/Aisuko/acps), [Ca2KG](https://github.com/Aisuko/ca2kg) and [FairToT](https://github.com/Aisuko/fair-tot).
+Research methods in Rust: [ACPS](https://github.com/Aisuko/acps), [Ca2KG](https://github.com/Aisuko/ca2kg) and [FairToT](https://github.com/Aisuko/fair-tot).
 
 ## Install
 
@@ -32,8 +32,9 @@ let prediction = Ca2kg::new(client).answer(question, &contexts).await?;
 ## Develop
 
 ```sh
-make setup             # once: coverage tool and git hook
-make check             # what the pre-commit hook runs; updates lcov.info
+make setup             # once: coverage tools and git hooks
+make check             # what the pre-commit hook runs
+make coverage-upload   # what the pre-push hook runs; needs CODECOV_TOKEN in .env
 make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands
