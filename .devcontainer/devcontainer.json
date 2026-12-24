@@ -15,6 +15,9 @@
 			"targets": "aarch64-unknown-linux-gnu",
 			"components": "rust-analyzer,rust-src,rustfmt,clippy"
 		}
+	},
+	"containerEnv": {
+		"TZ":"Australia/Melbourne"
 	}
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
