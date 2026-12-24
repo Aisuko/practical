@@ -5,7 +5,7 @@ SHELL := bash
 
 LCOV ?= lcov.info
 
-.PHONY: help setup build fmt fmt-check lint test coverage lcov doc check version
+.PHONY: help setup build fmt fmt-check lint test coverage doc check version
 
 help: ## List the commands
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -31,11 +31,8 @@ lint: ## Run clippy with and without features
 test: ## Run the tests (mock servers only)
 	cargo test --all-features --locked
 
-coverage: ## Run the tests with an 85% line coverage floor
-	cargo llvm-cov --all-features --locked --fail-under-lines 85 --summary-only
-
-lcov: ## Write an LCOV report to $(LCOV)
-	cargo llvm-cov --all-features --locked --lcov --output-path "$(LCOV)"
+coverage: ## Run the tests, write $(LCOV), require 85% line coverage
+	cargo llvm-cov --all-features --locked --remap-path-prefix --lcov --output-path "$(LCOV)" --fail-under-lines 85
 
 doc: ## Build the docs, failing on warnings
 	RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features --locked

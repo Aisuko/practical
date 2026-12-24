@@ -33,7 +33,7 @@ let prediction = Ca2kg::new(client).answer(question, &contexts).await?;
 
 ```sh
 make setup             # once: coverage tool and git hook
-make check             # everything the pre-commit hook runs
+make check             # what the pre-commit hook runs; updates lcov.info
 make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands
