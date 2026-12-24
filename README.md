@@ -1,5 +1,12 @@
 # practical
 
+[![Release CI/CD](https://github.com/Aisuko/practical/actions/workflows/release.yml/badge.svg)](https://github.com/Aisuko/practical/actions/workflows/release.yml)
+[![crates.io](https://img.shields.io/crates/v/practical.svg)](https://crates.io/crates/practical)
+[![GitHub release](https://img.shields.io/github/v/release/Aisuko/practical.svg)](https://github.com/Aisuko/practical/releases/latest)
+[![codecov](https://codecov.io/gh/Aisuko/practical/branch/main/graph/badge.svg)](https://codecov.io/gh/Aisuko/practical)
+
+> In the era of AI exploration, accuracy = implementation × efficiency: frameworks should be stable enough to reproduce results, like a Transformer scaling-law configuration.
+
 Prompt-based research methods in Rust: [ACPS](https://github.com/Aisuko/acps), [Ca2KG](https://github.com/Aisuko/ca2kg) and [FairToT](https://github.com/Aisuko/fair-tot).
 
 ## Install
@@ -26,7 +33,7 @@ let prediction = Ca2kg::new(client).answer(question, &contexts).await?;
 
 ```sh
 make setup             # once: coverage tool and git hook
-make check             # everything the pre-commit hook runs
+make check             # what the pre-commit hook runs; updates lcov.info
 make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands
