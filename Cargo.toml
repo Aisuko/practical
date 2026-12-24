@@ -1,0 +1,27 @@
+[package]
+name = "practical"
+description = "Prompt-based research methods (ACPS, Ca2KG, FairToT), one feature per paper."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "AGPL-3.0-only"
+repository = "https://github.com/Aisuko/practical"
+readme = "README.md"
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
+[features]
+default = ["acps", "ca2kg", "fairtot"]
+acps = ["dep:futures"]
+ca2kg = ["dep:futures"]
+fairtot = ["dep:futures"]
+
+[dependencies]
+futures = { version = "0.3.34", optional = true }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["macros", "rt"] }
+wiremock = "0.6.5"
