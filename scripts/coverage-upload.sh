@@ -12,7 +12,7 @@ cd "$root"
 head=$(git rev-parse --verify "${1:-HEAD}^{commit}")
 branch=${2:-$(git rev-parse --abbrev-ref HEAD)}
 base=$(git merge-base origin/main "$head")
-codecov=${CODECOV:-codecov}
+codecov=${CODECOV:-$HOME/.cargo/bin/codecov}
 
 # Only this one value is read from .env.
 token=${CODECOV_TOKEN:-}
