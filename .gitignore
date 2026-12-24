@@ -27,3 +27,4 @@ rustc-ice-*.txt
 lcov.info
 output/
 process/
+workbench/

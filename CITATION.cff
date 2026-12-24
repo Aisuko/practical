@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use practical in your research, please cite it using the metadata below."
+type: software
+title: "Bowen's publication implementation in Rust"
+authors:
+  - family-names: Street
+    given-names: Bowen
+url: "https://github.com/Aisuko/practical"
+repository-code: "https://github.com/Aisuko/practical"
+license: AGPL-3.0-only
+version: 0.1.1
+preferred-citation:
+  type: generic
+  title: "Bowen's publication implementation in Rust"
+  authors:
+    - family-names: Street
+      given-names: Bowen
+  year: 2026
+  url: "https://github.com/Aisuko/practical"
