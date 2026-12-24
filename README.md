@@ -31,11 +31,3 @@ make test              # tests only, against mock servers
 make fmt               # format the code
 make                   # list all commands
 ```
-
-## Release
-
-```sh
-make login             # once: crates.io API token
-make publish-dry-run   # verify the packages
-make publish           # upload to crates.io (cannot be undone)
-```

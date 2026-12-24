@@ -34,4 +34,10 @@ jobs:
       - name: Publish
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-        run: make publish
+        run: |
+          version=$(make -s version)
+          for crate in practical-core practical-acps practical-ca2kg practical-fairtot practical; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -A 'practical-release (github.com/Aisuko/practical)' "https://crates.io/api/v1/crates/$crate/$version")
+            if [ "$code" = 200 ]; then echo "$crate $version already on crates.io, skipped"; continue; fi
+            cargo publish -p "$crate" --locked
+          done
